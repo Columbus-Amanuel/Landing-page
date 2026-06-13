@@ -153,15 +153,15 @@ export default function MinistryPage({ fixedSlug } = {}) {
           <Section
             key="videos"
             tone="muted"
-            eyebrow={language === 'am' ? 'ቪዲዮዎች' : 'Highlights'}
-            title={language === 'am' ? 'ከእኛ ቤተሰብ' : 'From our family'}
+            eyebrow={pick('videosEyebrow')}
+            title={pick('videosTitle')}
           >
             {videosLoading ? (
               <LoadingSpinner size="lg" center />
             ) : videos.length === 0 ? (
               <EmptyState
-                title={language === 'am' ? 'ቪዲዮ ገና አልተጨመረም።' : 'No videos yet.'}
-                description={language === 'am' ? 'በቅርቡ ይመለስ።' : 'Check back soon.'}
+                title={pick('videosEmptyTitle')}
+                description={pick('videosEmptyDesc')}
               />
             ) : (
               <div className="grid gap-6 md:grid-cols-2">

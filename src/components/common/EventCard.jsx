@@ -7,11 +7,12 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { toDate, formatDate, formatTime } from '@/lib/format';
 import { buildPath, ROUTES } from '@/constants/routes';
 import { cn } from '@/lib/utils';
+import EventCoverImage from '@/components/common/EventCoverImage';
 
 /**
  * Calendar-style card used in event listings and the Home page preview.
  *
- * @param {{ event: { id, title, titleAm?, description?, descriptionAm?, date, location?, locationAm?, imageUrl? }, className?: string }} props
+ * @param {{ event: { id, title, titleAm?, description?, descriptionAm?, date, location?, locationAm?, imageUrl?, imagePosition?, imageScale?, imageTranslateX?, imageTranslateY? }, className?: string }} props
  */
 export default function EventCard({ event, className }) {
   const { t, pickLocalized } = useLanguage();
@@ -25,12 +26,7 @@ export default function EventCard({ event, className }) {
     <Card className={cn('group flex h-full flex-col overflow-hidden p-0 hover:border-primary/40 hover:shadow-float', className)}>
       {event.imageUrl ? (
         <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-          <img
-            src={event.imageUrl}
-            alt=""
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
-          />
+          <EventCoverImage src={event.imageUrl} framing={event} />
           {date && (
             <Badge className="absolute left-4 top-4 bg-card text-foreground shadow-soft">
               <Calendar className="h-3 w-3" />

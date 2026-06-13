@@ -142,6 +142,7 @@ All user-visible Firebase content has bilingual (EN/AM) field pairs:
 - **givingSettings.funds[]**: `label`/`labelAm`, `desc`/`descAm`
 - **givingSettings**: `scriptureText`/`scriptureTextAm`, `scriptureCite`/`scriptureCiteAm`, `plannedGivingText`/`plannedGivingTextAm`
 - **youthPageContent/main**: bilingual `*En` / `*Am` string fields for hero, intro, stats, ministry cards, section titles, CTA, empty video copy; `faqs[]` with `questionEn`/`questionAm`, `answerEn`/`answerAm`
+- **ministries**: same page-copy shape as youth (`heroTitle*`, `introTitle*`, `videosEyebrow*`, `videosTitle*`, `videosEmptyTitle*`, `videosEmptyDesc*`, `ctaTitle*`, etc.), plus `slug`, `navLabel*`, `enabled`, `sortOrder`, `sections[]`, `stats[]`, `ministries[]`, `faqs[]`
 - **youthVideos**: `title`/`titleAm`, `description`/`descriptionAm` (plus `url`, metadata, `thumbnailUrl`, `sortOrder`)
 
 Rendering pattern: `const { pickLocalized } = useLanguage(); const display = pickLocalized(item, 'title');` — falls back to English when the Amharic value is empty.

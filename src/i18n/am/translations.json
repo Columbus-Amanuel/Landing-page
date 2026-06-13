@@ -296,7 +296,24 @@
         "location": "ቦታ",
         "date": "ቀን እና ሰዓት",
         "imageUrl": "የምስል URL",
+        "imagePosition": "የምስል ትኩረት",
+        "imagePositionHint": "መነሻ ነጥብ ይምረጡ፣ ከዚያ በማጉላት እና በማንቀሳቀስ ስላይደሮች ያስተካክሉ። ፊቶች በላይ ካሉ ላይ ይሞክሩ።",
+        "imageAdjustments": "ማጉላት እና ማንቀሳቀስ",
+        "imageScale": "ማጉላት",
+        "imageTranslateX": "አግድም ማንቀሳቀስ",
+        "imageTranslateY": "ቁመት ማንቀሳቀስ",
+        "imageReset": "ማስተካከያ ዳግም አስጀምር",
+        "imagePreview": "የምስል ቅድመ እይታ",
+        "imagePreviewCard": "የዝግጅት ካርድ (16:9)",
+        "imagePreviewDetail": "የዝግጅት ዝርዝር ራስ",
         "registrationUrl": "የመመዝገቢያ URL"
+      },
+      "imagePosition": {
+        "center": "መሃል",
+        "top": "ላይ",
+        "bottom": "ታች",
+        "left": "ግራ",
+        "right": "ቀኝ"
       }
     },
     "sermons": {
@@ -344,6 +361,7 @@
       "intro": "መግቢያ",
       "stats": "ስታቲስቲክስ",
       "ministries": "አገልግሎቶች",
+      "videos": "የቪዲዮ ክፍል",
       "faqs": "ተደጋጋሚ ጥያቄዎች",
       "cta": "የድርጊት ጥሪ",
       "newVideo": "አዲስ ቪዲዮ",

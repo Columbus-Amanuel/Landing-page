@@ -1,12 +1,20 @@
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { toast } from 'sonner';
 import { Plus, Pencil, Trash2, Save, Calendar } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import {
   Dialog,
   DialogContent,
@@ -27,6 +35,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import BilingualField from '@/components/common/BilingualField';
+import EventCoverImage from '@/components/common/EventCoverImage';
 import EmptyState from '@/components/common/EmptyState';
 import LoadingSpinner from '@/components/common/LoadingSpinner';
 import {
@@ -37,6 +46,19 @@ import {
 } from '@/services/eventsService';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatDate, toDate } from '@/lib/format';
+import {
+  DEFAULT_EVENT_IMAGE_FRAMING,
+  DEFAULT_EVENT_IMAGE_POSITION,
+  DEFAULT_EVENT_IMAGE_SCALE,
+  DEFAULT_EVENT_IMAGE_TRANSLATE,
+  EVENT_IMAGE_POSITIONS,
+  EVENT_IMAGE_SCALE_MAX,
+  EVENT_IMAGE_SCALE_MIN,
+  EVENT_IMAGE_SCALE_STEP,
+  EVENT_IMAGE_TRANSLATE_MAX,
+  EVENT_IMAGE_TRANSLATE_MIN,
+  EVENT_IMAGE_TRANSLATE_STEP,
+} from '@/constants/eventImagePositions';
 
 const emptyEvent = {
   title: '',
@@ -49,6 +71,10 @@ const emptyEvent = {
   locationAm: '',
   date: '',
   imageUrl: '',
+  imagePosition: DEFAULT_EVENT_IMAGE_POSITION,
+  imageScale: DEFAULT_EVENT_IMAGE_SCALE,
+  imageTranslateX: DEFAULT_EVENT_IMAGE_TRANSLATE,
+  imageTranslateY: DEFAULT_EVENT_IMAGE_TRANSLATE,
   registrationUrl: '',
 };
 
@@ -59,18 +85,61 @@ function toDateInputValue(value) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+function toEventFormValues(event) {
+  return {
+    ...emptyEvent,
+    ...event,
+    date: toDateInputValue(event?.date),
+    imagePosition: event?.imagePosition ?? DEFAULT_EVENT_IMAGE_POSITION,
+    imageScale: Number(event?.imageScale ?? DEFAULT_EVENT_IMAGE_SCALE),
+    imageTranslateX: Number(event?.imageTranslateX ?? DEFAULT_EVENT_IMAGE_TRANSLATE),
+    imageTranslateY: Number(event?.imageTranslateY ?? DEFAULT_EVENT_IMAGE_TRANSLATE),
+  };
+}
+
+function ImageFramingSlider({ label, value, min, max, step, onChange, formatValue }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-3">
+        <Label className="text-sm font-normal">{label}</Label>
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{formatValue(value)}</span>
+      </div>
+      <Slider
+        min={min}
+        max={max}
+        step={step}
+        value={[value]}
+        onValueChange={([next]) => onChange(next)}
+      />
+    </div>
+  );
+}
+
 function EventEditor({ event, onSaved, trigger }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const isEdit = Boolean(event?.id);
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
-    defaultValues: { ...emptyEvent, ...event, date: toDateInputValue(event?.date) },
+  const { register, handleSubmit, reset, control, watch, setValue, formState: { errors } } = useForm({
+    defaultValues: toEventFormValues(event),
   });
 
+  const imageUrl = watch('imageUrl');
+  const imagePosition = watch('imagePosition');
+  const imageScale = watch('imageScale');
+  const imageTranslateX = watch('imageTranslateX');
+  const imageTranslateY = watch('imageTranslateY');
+
+  const imageFraming = {
+    imagePosition,
+    imageScale,
+    imageTranslateX,
+    imageTranslateY,
+  };
+
   useEffect(() => {
-    if (open) reset({ ...emptyEvent, ...event, date: toDateInputValue(event?.date) });
+    if (open) reset(toEventFormValues(event));
   }, [open, event, reset]);
 
   const onSubmit = async (data) => {
@@ -79,6 +148,9 @@ function EventEditor({ event, onSaved, trigger }) {
       const payload = {
         ...data,
         date: data.date ? new Date(data.date) : null,
+        imageScale: Number(data.imageScale) || DEFAULT_EVENT_IMAGE_SCALE,
+        imageTranslateX: Number(data.imageTranslateX) || DEFAULT_EVENT_IMAGE_TRANSLATE,
+        imageTranslateY: Number(data.imageTranslateY) || DEFAULT_EVENT_IMAGE_TRANSLATE,
       };
       if (isEdit) {
         await updateEvent(event.id, payload);
@@ -119,6 +191,118 @@ function EventEditor({ event, onSaved, trigger }) {
               <Input type="url" {...register('imageUrl')} />
             </div>
           </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('admin.events.field.imagePosition')}</Label>
+            <Controller
+              name="imagePosition"
+              control={control}
+              render={({ field }) => (
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {EVENT_IMAGE_POSITIONS.map((position) => (
+                      <SelectItem key={position.id} value={position.id}>
+                        {t(`admin.events.imagePosition.${position.id}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+            <p className="text-xs text-muted-foreground">{t('admin.events.field.imagePositionHint')}</p>
+          </div>
+
+          {imageUrl && (
+            <div className="flex flex-col gap-4 rounded-lg border border-border bg-muted/30 p-4">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm font-medium text-foreground">{t('admin.events.field.imageAdjustments')}</p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setValue('imagePosition', DEFAULT_EVENT_IMAGE_FRAMING.imagePosition);
+                    setValue('imageScale', DEFAULT_EVENT_IMAGE_FRAMING.imageScale);
+                    setValue('imageTranslateX', DEFAULT_EVENT_IMAGE_FRAMING.imageTranslateX);
+                    setValue('imageTranslateY', DEFAULT_EVENT_IMAGE_FRAMING.imageTranslateY);
+                  }}
+                >
+                  {t('admin.events.field.imageReset')}
+                </Button>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Controller
+                  name="imageScale"
+                  control={control}
+                  render={({ field }) => (
+                    <ImageFramingSlider
+                      label={t('admin.events.field.imageScale')}
+                      value={field.value}
+                      min={EVENT_IMAGE_SCALE_MIN}
+                      max={EVENT_IMAGE_SCALE_MAX}
+                      step={EVENT_IMAGE_SCALE_STEP}
+                      onChange={field.onChange}
+                      formatValue={(v) => `${Math.round(v * 100)}%`}
+                    />
+                  )}
+                />
+                <Controller
+                  name="imageTranslateX"
+                  control={control}
+                  render={({ field }) => (
+                    <ImageFramingSlider
+                      label={t('admin.events.field.imageTranslateX')}
+                      value={field.value}
+                      min={EVENT_IMAGE_TRANSLATE_MIN}
+                      max={EVENT_IMAGE_TRANSLATE_MAX}
+                      step={EVENT_IMAGE_TRANSLATE_STEP}
+                      onChange={field.onChange}
+                      formatValue={(v) => `${v > 0 ? '+' : ''}${v}%`}
+                    />
+                  )}
+                />
+                <Controller
+                  name="imageTranslateY"
+                  control={control}
+                  render={({ field }) => (
+                    <ImageFramingSlider
+                      label={t('admin.events.field.imageTranslateY')}
+                      value={field.value}
+                      min={EVENT_IMAGE_TRANSLATE_MIN}
+                      max={EVENT_IMAGE_TRANSLATE_MAX}
+                      step={EVENT_IMAGE_TRANSLATE_STEP}
+                      onChange={field.onChange}
+                      formatValue={(v) => `${v > 0 ? '+' : ''}${v}%`}
+                    />
+                  )}
+                />
+              </div>
+            </div>
+          )}
+
+          {imageUrl && (
+            <div className="flex flex-col gap-2">
+              <Label>{t('admin.events.field.imagePreview')}</Label>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-xs text-muted-foreground">{t('admin.events.field.imagePreviewCard')}</p>
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-border bg-muted">
+                    <EventCoverImage src={imageUrl} framing={imageFraming} />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-xs text-muted-foreground">{t('admin.events.field.imagePreviewDetail')}</p>
+                  <div className="relative h-32 overflow-hidden rounded-lg border border-border bg-muted sm:h-36">
+                    <EventCoverImage src={imageUrl} framing={imageFraming} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-col gap-1.5">
             <Label>{t('admin.events.field.registrationUrl')}</Label>

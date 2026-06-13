@@ -71,6 +71,10 @@ Service: `src/services/userFamilyService.js`. Role constants in `src/lib/familyR
   date: Timestamp,
   location: string,
   imageUrl?: string,
+  imagePosition?: 'center' | 'top' | 'bottom' | 'left' | 'right',  // CSS object-position preset; defaults to center
+  imageScale?: number,       // 0.2–2 zoom multiplier applied before the frame clips
+  imageTranslateX?: number,  // -40 to 40 (%), horizontal pan
+  imageTranslateY?: number,  // -40 to 40 (%), vertical pan
   registrationUrl?: string,
   createdAt: Timestamp,
   updatedAt: Timestamp

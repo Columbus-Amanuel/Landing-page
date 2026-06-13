@@ -11,6 +11,7 @@ import { getEventById } from '@/services/eventsService';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatDate, formatTime, toDate } from '@/lib/format';
 import { ROUTES } from '@/constants/routes';
+import EventCoverImage from '@/components/common/EventCoverImage';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -55,11 +56,7 @@ export default function EventDetail() {
     <article className="pb-24">
       {event.imageUrl && (
         <div className="relative h-[40vh] min-h-[18rem] w-full overflow-hidden bg-muted">
-          <img
-            src={event.imageUrl}
-            alt=""
-            className="h-full w-full object-cover"
-          />
+          <EventCoverImage src={event.imageUrl} framing={event} loading="eager" />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
         </div>
       )}

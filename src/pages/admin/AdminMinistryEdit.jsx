@@ -424,6 +424,16 @@ export default function AdminMinistryEdit() {
 
               <Card>
                 <CardContent className="space-y-5 p-6">
+                  <h2 className="font-display text-lg font-semibold text-primary">{t('admin.youth.videos')}</h2>
+                  <BilingualField label="Section eyebrow" {...enAm('videosEyebrow')} register={form.register} />
+                  <BilingualField label="Section title" {...enAm('videosTitle')} register={form.register} />
+                  <BilingualField label="Empty state title" {...enAm('videosEmptyTitle')} register={form.register} />
+                  <BilingualField label="Empty state description" {...enAm('videosEmptyDesc')} register={form.register} />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="space-y-5 p-6">
                   <div className="flex items-center justify-between">
                     <h2 className="font-display text-lg font-semibold text-primary">{t('admin.youth.faqs')}</h2>
                     <Button type="button" variant="outline" size="sm" onClick={() => faqs.append({ questionEn: '', questionAm: '', answerEn: '', answerAm: '' })}>

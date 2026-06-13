@@ -296,7 +296,24 @@
         "location": "Location",
         "date": "Date & time",
         "imageUrl": "Image URL",
+        "imagePosition": "Image focus",
+        "imagePositionHint": "Choose a starting anchor, then fine-tune with zoom and pan sliders. Try Top for posters with faces near the top.",
+        "imageAdjustments": "Zoom & pan",
+        "imageScale": "Zoom",
+        "imageTranslateX": "Pan horizontal",
+        "imageTranslateY": "Pan vertical",
+        "imageReset": "Reset framing",
+        "imagePreview": "Image preview",
+        "imagePreviewCard": "Event card (16:9)",
+        "imagePreviewDetail": "Event detail header",
         "registrationUrl": "Registration URL"
+      },
+      "imagePosition": {
+        "center": "Center",
+        "top": "Top",
+        "bottom": "Bottom",
+        "left": "Left",
+        "right": "Right"
       }
     },
     "sermons": {
@@ -344,6 +361,7 @@
       "intro": "Intro",
       "stats": "Stats",
       "ministries": "Ministries",
+      "videos": "Videos section",
       "faqs": "FAQs",
       "cta": "Call to action",
       "newVideo": "New video",
