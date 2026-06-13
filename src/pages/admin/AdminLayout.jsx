@@ -123,10 +123,24 @@ export default function AdminLayout() {
       <main className="bg-muted/40 px-4 py-8 md:px-8 md:py-10">
         <Routes>
           <Route index element={<AdminDashboard />} />
-          <Route path="church-info" element={<AdminChurchInfo />} />
+          <Route
+            path="church-info"
+            element={(
+              <ProtectedRoute superAdminOnly>
+                <AdminChurchInfo />
+              </ProtectedRoute>
+            )}
+          />
           <Route path="events" element={<AdminEvents />} />
           <Route path="sermons" element={<AdminSermons />} />
-          <Route path="giving" element={<AdminGiving />} />
+          <Route
+            path="giving"
+            element={(
+              <ProtectedRoute superAdminOnly>
+                <AdminGiving />
+              </ProtectedRoute>
+            )}
+          />
           <Route path="media" element={<AdminMedia />} />
           <Route path="ministries" element={<AdminMinistries />} />
           <Route path="ministries/:ministryId" element={<AdminMinistryEdit />} />

@@ -68,7 +68,7 @@ service cloud.firestore {
 
     match /siteSettings/{docId} {
       allow read: if true;
-      allow write: if isStaff();
+      allow write: if isStaff() && (docId != 'giving' && docId != 'churchInfo' || isSuperAdmin());
     }
 
     match /youthVideos/{videoId} {

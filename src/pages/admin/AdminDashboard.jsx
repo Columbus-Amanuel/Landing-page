@@ -18,10 +18,10 @@ import { ROUTES } from '@/constants/routes';
 import { isSuperAdminRole } from '@/lib/roles';
 
 const TILES = [
-  { key: 'churchInfo', icon: Building2, to: ROUTES.adminChurchInfo },
+  { key: 'churchInfo', icon: Building2, to: ROUTES.adminChurchInfo, superOnly: true },
   { key: 'events', icon: CalendarDays, to: ROUTES.adminEvents },
   { key: 'sermons', icon: Mic, to: ROUTES.adminSermons },
-  { key: 'giving', icon: Heart, to: ROUTES.adminGiving },
+  { key: 'giving', icon: Heart, to: ROUTES.adminGiving, superOnly: true },
   { key: 'media', icon: ImageIcon, to: ROUTES.adminMedia },
   { key: 'ministries', icon: Sparkles, to: ROUTES.adminMinistries },
   { key: 'messages', icon: Inbox, to: ROUTES.adminMessages, superOnly: true },

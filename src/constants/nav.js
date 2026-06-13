@@ -22,10 +22,20 @@ export const CONNECT_NAV = [
 
 export const ADMIN_NAV = [
   { key: 'dashboard', to: ROUTES.admin, labelKey: 'admin.nav.dashboard', end: true },
-  { key: 'churchInfo', to: ROUTES.adminChurchInfo, labelKey: 'admin.nav.churchInfo' },
+  {
+    key: 'churchInfo',
+    to: ROUTES.adminChurchInfo,
+    labelKey: 'admin.nav.churchInfo',
+    requireSuperAdmin: true,
+  },
   { key: 'events', to: ROUTES.adminEvents, labelKey: 'admin.nav.events' },
   { key: 'sermons', to: ROUTES.adminSermons, labelKey: 'admin.nav.sermons' },
-  { key: 'giving', to: ROUTES.adminGiving, labelKey: 'admin.nav.giving' },
+  {
+    key: 'giving',
+    to: ROUTES.adminGiving,
+    labelKey: 'admin.nav.giving',
+    requireSuperAdmin: true,
+  },
   { key: 'media', to: ROUTES.adminMedia, labelKey: 'admin.nav.media' },
   { key: 'ministries', to: ROUTES.adminMinistries, labelKey: 'admin.nav.ministries' },
   {
