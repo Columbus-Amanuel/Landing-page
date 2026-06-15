@@ -44,7 +44,7 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
-    // Minimal directory rows for paginated admin lists (displayName, email, role, createdAt).
+    // Minimal directory rows for paginated admin lists (displayName, email, role, ageGroup, createdAt).
     match /userIndex/{uid} {
       allow get, list: if isSuperAdmin();
       allow create: if isSuperAdmin()

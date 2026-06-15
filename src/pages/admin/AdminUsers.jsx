@@ -32,6 +32,7 @@ import ErrorState from '@/components/common/ErrorState';
 import EmptyState from '@/components/common/EmptyState';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { ageGroupLabelKey } from '@/lib/ageGroup';
 import { formatDate, toDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { ASSIGNABLE_ROLES, normalizeUserRole, ROLES } from '@/lib/roles';
@@ -62,6 +63,7 @@ const emptyProfile = {
   state: '',
   zip: '',
   dateOfBirth: '',
+  ageGroup: '',
   occupation: '',
   ministryInterests: '',
   bio: '',
@@ -79,6 +81,7 @@ function profileToFormValues(detail) {
     state: detail?.state || '',
     zip: detail?.zip || '',
     dateOfBirth: detail?.dateOfBirth || '',
+    ageGroup: detail?.ageGroup || '',
     occupation: detail?.occupation || '',
     ministryInterests: detail?.ministryInterests || '',
     bio: detail?.bio || '',
@@ -193,6 +196,12 @@ function UserProfileModal({
               {renderProfileField('admin.users.field.city', detail.city)}
               {renderProfileField('admin.users.field.state', detail.state)}
               {renderProfileField('admin.users.field.uid', detail.uid || detail.id)}
+              {renderProfileField(
+                'admin.users.field.ageGroup',
+                detail.ageGroup && ageGroupLabelKey(detail.ageGroup)
+                  ? t(ageGroupLabelKey(detail.ageGroup))
+                  : null,
+              )}
               {renderProfileField(
                 'admin.users.field.joined',
                 formatDate(toDate(detail.createdAt), 'MMM d, yyyy') || '—',
@@ -416,7 +425,7 @@ function UserEditModal({ open, onOpenChange, userId, onSaved, ministries, allUse
   const [memberships, setMemberships] = useState([]);
   const [familyLinks, setFamilyLinks] = useState([]);
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
+  const { register, handleSubmit, reset, formState: { errors }, control } = useForm({
     defaultValues: emptyProfile,
   });
 
@@ -500,6 +509,7 @@ function UserEditModal({ open, onOpenChange, userId, onSaved, ministries, allUse
           <MemberProfileForm
             email={email}
             register={register}
+            control={control}
             errors={errors}
             onSubmit={handleSubmit(onSubmit)}
             submitting={submitting}

@@ -30,6 +30,7 @@ const emptyProfile = {
   state: '',
   zip: '',
   dateOfBirth: '',
+  ageGroup: '',
   occupation: '',
   ministryInterests: '',
   bio: '',
@@ -44,7 +45,7 @@ export default function ProfileUpdate() {
   const [error, setError] = useState('');
   const [successOpen, setSuccessOpen] = useState(false);
 
-  const { register, handleSubmit, formState: { errors }, reset } = useForm({
+  const { register, handleSubmit, formState: { errors }, reset, control } = useForm({
     defaultValues: emptyProfile,
   });
 
@@ -59,6 +60,7 @@ export default function ProfileUpdate() {
       state: profile?.state || '',
       zip: profile?.zip || '',
       dateOfBirth: profile?.dateOfBirth || '',
+      ageGroup: profile?.ageGroup || '',
       occupation: profile?.occupation || '',
       ministryInterests: profile?.ministryInterests || '',
       bio: profile?.bio || '',
@@ -107,6 +109,7 @@ export default function ProfileUpdate() {
             <MemberProfileForm
               email={user?.email || ''}
               register={register}
+              control={control}
               errors={errors}
               onSubmit={handleSubmit(onSubmit)}
               submitting={submitting}

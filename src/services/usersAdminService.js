@@ -19,6 +19,7 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { db, getSecondaryAuth } from './firebase';
+import { normalizeAgeGroup } from '@/lib/ageGroup';
 import { ASSIGNABLE_ROLES, ROLES } from '@/lib/roles';
 
 /** Lightweight directory docs for paginated admin lists (minimal fields). */
@@ -137,6 +138,9 @@ export async function updateUserProfile(uid, fields) {
   const u = userSnap.data();
   const displayName = (fields.displayName || '').trim() || u.displayName || 'Member';
 
+  const dateOfBirth = trimOrNull(fields.dateOfBirth);
+  const ageGroup = normalizeAgeGroup(fields.ageGroup);
+
   await updateDoc(userRef, {
     displayName,
     phone: trimOrNull(fields.phone),
@@ -144,7 +148,8 @@ export async function updateUserProfile(uid, fields) {
     city: trimOrNull(fields.city),
     state: trimOrNull(fields.state),
     zip: trimOrNull(fields.zip),
-    dateOfBirth: trimOrNull(fields.dateOfBirth),
+    dateOfBirth,
+    ageGroup,
     occupation: trimOrNull(fields.occupation),
     ministryInterests: trimOrNull(fields.ministryInterests),
     bio: trimOrNull(fields.bio),
@@ -159,6 +164,7 @@ export async function updateUserProfile(uid, fields) {
       displayName,
       email: u.email || '',
       role: u.role || 'member',
+      ageGroup,
     },
     { merge: true },
   );
@@ -216,6 +222,7 @@ export async function rebuildUserDirectoryIndex(onProgress) {
           displayName: (u.displayName && String(u.displayName).trim()) || '',
           email: u.email || '',
           role: u.role || 'member',
+          ageGroup: u.ageGroup ?? null,
           createdAt: u.createdAt || serverTimestamp(),
         },
         { merge: true },

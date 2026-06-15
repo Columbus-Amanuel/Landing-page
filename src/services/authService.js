@@ -10,6 +10,7 @@ import {
 } from 'firebase/auth';
 import { doc, setDoc, getDoc, updateDoc, writeBatch, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from './firebase';
+import { normalizeAgeGroup } from '@/lib/ageGroup';
 import { USER_INDEX_COLLECTION } from './usersAdminService';
 
 const googleProvider = new GoogleAuthProvider();
@@ -107,6 +108,9 @@ export async function saveMemberProfile(firebaseUser, fields) {
   const idxRef = doc(db, USER_INDEX_COLLECTION, uid);
   const [userSnap, idxSnap] = await Promise.all([getDoc(userRef), getDoc(idxRef)]);
 
+  const dateOfBirth = trimOrNull(fields.dateOfBirth);
+  const ageGroup = normalizeAgeGroup(fields.ageGroup);
+
   await updateDoc(userRef, {
     displayName,
     email: firebaseUser.email || null,
@@ -115,7 +119,8 @@ export async function saveMemberProfile(firebaseUser, fields) {
     city: trimOrNull(fields.city),
     state: trimOrNull(fields.state),
     zip: trimOrNull(fields.zip),
-    dateOfBirth: trimOrNull(fields.dateOfBirth),
+    dateOfBirth,
+    ageGroup,
     occupation: trimOrNull(fields.occupation),
     ministryInterests: trimOrNull(fields.ministryInterests),
     bio: trimOrNull(fields.bio),
@@ -131,6 +136,7 @@ export async function saveMemberProfile(firebaseUser, fields) {
     displayName,
     email: firebaseUser.email || null,
     role: u.role || 'member',
+    ageGroup,
   };
   if (!idxSnap.exists()) {
     indexPayload.createdAt = u.createdAt || serverTimestamp();

@@ -1,10 +1,18 @@
+import { Controller } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { AGE_GROUP_VALUES } from '@/lib/ageGroup';
 import { cn } from '@/lib/utils';
-
 /**
  * Shared member profile fields (account, contact, personal, emergency).
  * Parent owns `react-hook-form` state and passes `register` / `errors`.
@@ -12,6 +20,7 @@ import { cn } from '@/lib/utils';
  * @param {object} props
  * @param {string} [props.email] read-only sign-in email
  * @param {import('react-hook-form').UseFormRegister} props.register
+ * @param {import('react-hook-form').Control} props.control
  * @param {import('react-hook-form').FieldErrors} props.errors
  * @param {(e?: React.BaseSyntheticEvent) => void} props.onSubmit
  * @param {boolean} [props.submitting]
@@ -23,6 +32,7 @@ import { cn } from '@/lib/utils';
 export default function MemberProfileForm({
   email = '',
   register,
+  control,
   errors,
   onSubmit,
   submitting = false,
@@ -33,8 +43,7 @@ export default function MemberProfileForm({
 }) {
   const { t } = useLanguage();
 
-  const fields = (
-    <>
+  const fields = (    <>
       {error && (
         <Alert variant="destructive">
           <AlertDescription>{error}</AlertDescription>
@@ -88,6 +97,34 @@ export default function MemberProfileForm({
           <Field label={t('profileUpdate.dateOfBirth')}>
             <Input type="date" disabled={submitting} {...register('dateOfBirth')} />
           </Field>
+          <Field label={t('ageGroup.label')}>
+            <Controller
+              name="ageGroup"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  value={field.value || 'none'}
+                  onValueChange={(value) => field.onChange(value === 'none' ? '' : value)}
+                  disabled={submitting}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder={t('ageGroup.unspecified')} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">{t('ageGroup.unspecified')}</SelectItem>
+                    {AGE_GROUP_VALUES.map((group) => (
+                      <SelectItem key={group} value={group}>
+                        {t(`ageGroup.${group}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+            <p className="text-xs text-muted-foreground">{t('ageGroup.hint')}</p>
+          </Field>
+        </FieldRow>
+        <FieldRow cols={2}>
           <Field label={t('profileUpdate.occupation')}>
             <Input disabled={submitting} {...register('occupation')} />
           </Field>

@@ -138,6 +138,14 @@
     "successBody": "መረጃዎ ተዘምኗል።",
     "successClose": "ዝጋ"
   },
+  "ageGroup": {
+    "label": "የዕድሜ ቡድን",
+    "hint": "አማራጭ። የትውልድ ቀን ሳያስገቡ የሚስማማዎትን ቡድን ይምረጡ።",
+    "unspecified": "አልተገለጸም",
+    "children": "ህፃናት",
+    "youth": "ወጣቶች",
+    "adult": "አዋቂ"
+  },
   "contact": {
     "heroTitle": "ያግኙን",
     "heroSubtitle": "ከእናንተ ለመስማት እንወዳለን። በማንኛውም ጊዜ ያድርሱ።",
@@ -485,6 +493,7 @@
         "city": "ከተማ",
         "state": "ግዛት",
         "uid": "የተጠቃሚ መለያ",
+        "ageGroup": "የዕድሜ ቡድን",
         "joined": "የተቀላቀሉበት",
         "bio": "የራስ ገለፃ",
         "ministry": "የአገልግሎት ፍላጎቶች"

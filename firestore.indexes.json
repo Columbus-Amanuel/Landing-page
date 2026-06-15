@@ -17,6 +17,14 @@
       ]
     },
     {
+      "collectionGroup": "userIndex",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ageGroup", "order": "ASCENDING" },
+        { "fieldPath": "displayName", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "ministries",
       "queryScope": "COLLECTION",
       "fields": [

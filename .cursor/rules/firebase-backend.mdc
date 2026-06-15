@@ -23,10 +23,26 @@ alwaysApply: false
   email: string,
   displayName: string,
   role: "member" | "admin" | "super-admin",
-  phone?, address?, city?, state?, zip?, dateOfBirth?, occupation?,
+  phone?, address?, city?, state?, zip?, dateOfBirth?, ageGroup?: "children" | "youth" | "adult",
+  occupation?,
   ministryInterests?, bio?, emergencyContactName?, emergencyContactPhone?,
   createdAt: Timestamp,
   updatedAt?: Timestamp
+}
+```
+
+`ageGroup` is an optional, user-selected value (`children` | `youth` | `adult`) stored for fast ministry queries; it is independent of `dateOfBirth`.
+
+### `userIndex/{uid}`
+Lightweight directory row for paginated admin lists and age-group queries.
+
+```
+{
+  displayName: string,
+  email: string,
+  role: "member" | "admin" | "super-admin",
+  ageGroup?: "children" | "youth" | "adult",
+  createdAt: Timestamp
 }
 ```
 

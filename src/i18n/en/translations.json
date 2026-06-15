@@ -138,6 +138,14 @@
     "successBody": "Your information has been updated.",
     "successClose": "Close"
   },
+  "ageGroup": {
+    "label": "Age group",
+    "hint": "Optional. Choose the group that fits you best — you can set this without entering a birth date.",
+    "unspecified": "Not specified",
+    "children": "Children",
+    "youth": "Youth",
+    "adult": "Adult"
+  },
   "contact": {
     "heroTitle": "Contact us",
     "heroSubtitle": "We'd love to hear from you. Reach out anytime.",
@@ -485,6 +493,7 @@
         "city": "City",
         "state": "State",
         "uid": "User ID",
+        "ageGroup": "Age group",
         "joined": "Joined",
         "bio": "Bio",
         "ministry": "Ministry interests"
