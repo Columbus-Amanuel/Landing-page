@@ -90,6 +90,7 @@ A bilingual (English / Amharic) church website for **Ethiopian Emmanuel United C
 | `/give` | Give | No |
 | `/login` | Login (no Layout) | No |
 | `/register` | Register (no Layout) | No |
+| `/notifications/:id` | NotificationReader (no Layout) | Yes (ProtectedRoute) |
 | `/profile-update` | ProfileUpdate | Yes (ProtectedRoute) |
 | `/admin` | AdminDashboard (AdminLayout) | Yes (admin) |
 | `/admin/church-info` | AdminChurchInfo | Yes (admin) |
@@ -101,7 +102,7 @@ A bilingual (English / Amharic) church website for **Ethiopian Emmanuel United C
 | `/admin/messages` | AdminMessages | Yes (admin) |
 | `*` | NotFound (404) | No |
 
-Login and Register render **outside** the Layout (no Navbar/Footer).
+Login, Register, and **Notification reader** render **outside** the Layout (no Navbar/Footer).
 Admin routes use `AdminLayout` (sidebar + `<Routes>`) inside the main Layout.
 
 ## Public navigation (Navbar)
@@ -129,6 +130,7 @@ Admin routes use `AdminLayout` (sidebar + `<Routes>`) inside the main Layout.
 | `userFamilyLinks` | Involved members or super-admin | Super-admin only |
 | `userIndex` | Super-admin only | Super-admin (registration creates own row); includes `ageGroup` for fast ministry queries |
 | `ministries` | Yes | Admin only |
+| `ministryBroadcasts` | Auth users only | Super-admin create; members write own `responses/{uid}` |
 
 ## Bilingual Data Model
 

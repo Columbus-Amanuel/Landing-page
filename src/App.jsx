@@ -21,6 +21,7 @@ import MinistryPage from '@/pages/MinistryPage';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ProfileUpdate from '@/pages/ProfileUpdate';
+import NotificationReader from '@/pages/NotificationReader';
 import NotFound from '@/pages/NotFound';
 import AdminLayout from '@/pages/admin/AdminLayout';
 import ConstructionBanner from '@/components/common/ConstructionBanner';
@@ -32,6 +33,14 @@ function AppRoutes() {
       <Routes>
       <Route path={ROUTES.login} element={<Login />} />
       <Route path={ROUTES.register} element={<Register />} />
+      <Route
+        path={ROUTES.notificationReader}
+        element={(
+          <ProtectedRoute>
+            <NotificationReader />
+          </ProtectedRoute>
+        )}
+      />
 
       <Route
         path="/*"

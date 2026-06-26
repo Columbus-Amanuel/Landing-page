@@ -165,6 +165,17 @@
     "sending": "Sending…",
     "submitting": "Submitting…"
   },
+  "notifications": {
+    "eyebrow": "Church update",
+    "backHome": "Back to home",
+    "notFound": "This message could not be found.",
+    "loadError": "Could not load this message.",
+    "membersOnlyNote": "This update was shared with members of {ministries}. If you believe you should have access, please contact the church office.",
+    "chooseResponse": "Choose one:",
+    "changeHint": "You can change your answer anytime.",
+    "responseSaved": "Your response was saved.",
+    "responseError": "Could not save your response. Please try again."
+  },
   "give": {
     "heroTitle": "Give",
     "heroSubtitle": "Your generosity fuels the mission. Thank you for partnering with us.",
@@ -255,7 +266,7 @@
       "media": "Upload images and files to Firebase Storage and copy public URLs.",
       "ministries": "Add ministry pages, choose which sections each one shows, and manage videos per ministry.",
       "youth": "Youth & children page content, programs, and videos.",
-      "messages": "View contact submissions and prayer requests.",
+      "messages": "Contact inbox, prayer requests, and ministry broadcast messages (super-admins).",
       "users": "View member profiles and assign admin access (super-admins only)."
     },
     "dashboard": {
@@ -446,6 +457,41 @@
         "open": "No active prayer requests.",
         "resolved": "No resolved prayer requests.",
         "all": "No prayer requests yet."
+      },
+      "broadcastsTab": "Broadcasts",
+      "broadcasts": {
+        "composeTitle": "New ministry message",
+        "composeHint": "Write a bilingual message, choose ministries, and share the link via text or social media.",
+        "titleEn": "Title (English)",
+        "titleAm": "Title (Amharic)",
+        "bodyEn": "Message (English)",
+        "bodyAm": "Message (Amharic)",
+        "ministries": "Target ministries",
+        "includeResponses": "Include response options",
+        "includeResponsesHint": "Optional. Target members can tap a choice; you will see their answers below.",
+        "presetYesNo": "Yes / No",
+        "presetOkNo": "OK / No",
+        "preset123": "1 / 2 / 3",
+        "optionEn": "Option (English)",
+        "optionAm": "Option (Amharic)",
+        "addOption": "Add option",
+        "removeOption": "Remove option",
+        "send": "Send message",
+        "sent": "Message sent. Copy the share link below.",
+        "sendError": "Could not send message. Please try again.",
+        "copyLink": "Copy link",
+        "linkCopied": "Share link copied to clipboard.",
+        "linkCopyError": "Could not copy link.",
+        "historyTitle": "Sent messages",
+        "emptyHistory": "No ministry messages sent yet.",
+        "hasResponses": "Has responses",
+        "viewResponses": "Responses",
+        "noResponse": "No response",
+        "noResponsesYet": "No member responses yet.",
+        "colMember": "Member",
+        "colEmail": "Email",
+        "colResponse": "Response",
+        "colUpdated": "Updated"
       }
     },
     "users": {

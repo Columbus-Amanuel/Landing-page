@@ -153,6 +153,41 @@ Home hero **Let us call you** submits here too: `email` may be the placeholder `
 }
 ```
 
+### `ministryBroadcasts/{broadcastId}`
+
+Super-admin ministry messages with shareable notification links (`/notifications/:id`).
+
+```
+{
+  title, titleAm, body, bodyAm: string,
+  ministryIds: string[],              // ministries/{id}, min 1
+  responseOptions?: string[],         // EN labels, 2–6 when set
+  responseOptionsAm?: string[],
+  createdByUid, createdByName: string,
+  createdAt, updatedAt: Timestamp
+}
+```
+
+**Read:** any authenticated user (UI hides body from non-target members). **Write:** super-admin only.
+
+#### `ministryBroadcasts/{broadcastId}/responses/{uid}`
+
+One doc per member response (doc id = responder uid).
+
+```
+{
+  uid, displayName: string,
+  email?: string,
+  optionIndex: number,
+  optionLabelEn, optionLabelAm: string,
+  createdAt, updatedAt: Timestamp
+}
+```
+
+**Read:** super-admin (all) or owner (own doc). **Create/update:** owner only.
+
+Service: `src/services/broadcastMessagesService.js`.
+
 ### `churchProfileUpdates/{docId}`
 ```
 {
@@ -222,6 +257,8 @@ Home hero **Let us call you** submits here too: `email` may be the placeholder `
 | `youthPageContent` | Public | Admin | Admin |
 | `contactMessages` | Admin | Anyone (public) | Admin |
 | `prayerRequests` | Admin | Anyone (public) | Admin |
+| `ministryBroadcasts` | Auth | — | Super-admin |
+| `ministryBroadcasts/.../responses` | Owner or super-admin | Owner (own doc) | Owner update; super-admin delete |
 | `churchProfileUpdates` | Admin | Any auth user | Admin |
 
 Admin check reads from `users/{uid}.role == 'admin'`.
@@ -258,6 +295,7 @@ Admin check reads from `users/{uid}.role == 'admin'`.
 | `userMinistriesService.js` | CRUD-style `userMinistries` junction (member ↔ ministry + role) |
 | `userFamilyService.js` | `userFamilyLinks` junction (member ↔ member + family role, reciprocal sync) |
 | `ministriesService.js` | CRUD for `ministries` CMS pages + nav builder |
+| `broadcastMessagesService.js` | Super-admin ministry broadcasts + member responses (`ministryBroadcasts`) |
 
 ### `youthPageContent/main` (single document)
 

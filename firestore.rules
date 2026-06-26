@@ -122,5 +122,17 @@ service cloud.firestore {
       allow create: if true;
       allow read, update, delete: if isSuperAdmin();
     }
+
+    // Super-admin ministry broadcasts (shareable notification links)
+    match /ministryBroadcasts/{broadcastId} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isSuperAdmin();
+
+      match /responses/{uid} {
+        allow read: if isSuperAdmin() || isOwner(uid);
+        allow create, update: if isOwner(uid);
+        allow delete: if isSuperAdmin();
+      }
+    }
   }
 }

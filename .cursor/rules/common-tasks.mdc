@@ -70,6 +70,15 @@ toast.error('Could not save. Please try again.');
 ```
 The `<Toaster />` is already mounted once in `App.jsx`; never mount another.
 
+## Ministry broadcast messages (super-admin)
+
+1. Open **Admin → Messages → Broadcasts** (`/admin/messages`, super-admin only).
+2. Compose bilingual title/body, select target ministries, optionally add response options (Yes/No presets or custom).
+3. **Send** → copy the share link (`/notifications/:id`) for text/social distribution.
+4. Target ministry members (any role) see title + body after sign-in; others see title only.
+5. Sent history lists past broadcasts; expand a row to view per-member responses and copy the link again.
+6. Service: `src/services/broadcastMessagesService.js`.
+
 ## Running Locally
 
 ```bash

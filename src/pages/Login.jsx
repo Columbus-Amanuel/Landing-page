@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, LogIn, KeyRound } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,8 +18,10 @@ import { EMAIL_REGEX } from '@/lib/validators';
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, refreshProfile } = useAuth();
   const { t, language } = useLanguage();
+  const redirectTo = location.state?.from?.pathname || ROUTES.home;
   const [mode, setMode] = useState('login');
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -29,7 +31,7 @@ export default function Login() {
   const { register, handleSubmit, formState: { errors } } = useForm();
 
   if (user) {
-    navigate(ROUTES.home, { replace: true });
+    navigate(redirectTo, { replace: true });
     return null;
   }
 
@@ -39,7 +41,7 @@ export default function Login() {
     try {
       if (mode === 'login') {
         await loginUser(values.email, values.password);
-        navigate(ROUTES.home);
+        navigate(redirectTo, { replace: true });
       } else {
         await resetPassword(values.email);
         setResetSent(true);
@@ -57,7 +59,7 @@ export default function Login() {
     try {
       await signInWithGoogle();
       await refreshProfile();
-      navigate(ROUTES.home);
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       if (err?.code === 'auth/popup-closed-by-user') return;
       if (err?.code === 'auth/account-exists-with-different-credential') {

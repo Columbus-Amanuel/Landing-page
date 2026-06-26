@@ -4,6 +4,7 @@ import {
   Inbox,
   Mail,
   MessageSquare,
+  Megaphone,
   Phone,
   CheckCircle2,
   ChevronDown,
@@ -35,6 +36,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { formatDate, toMailtoHref, toTelHref } from '@/lib/format';
+import AdminBroadcastMessages from './AdminBroadcastMessages';
 
 const STATUS_FILTERS = ['open', 'resolved', 'all'];
 const UNASSIGNED_VALUE = '__unassigned__';
@@ -505,17 +507,23 @@ export default function AdminMessages() {
                 </span>
               )}
             </TabsTrigger>
+            <TabsTrigger value="broadcasts" className="gap-1 px-2 py-1 text-xs">
+              <Megaphone className="h-3.5 w-3.5" />
+              {t('admin.messages.broadcastsTab')}
+            </TabsTrigger>
           </TabsList>
 
-          <StatusFilterBar
-            filter={statusFilter}
-            onChange={(next) => {
-              setStatusFilter(next);
-              setExpandedContactId(null);
-              setExpandedPrayerId(null);
-            }}
-            counts={activeCounts}
-          />
+          {activeTab !== 'broadcasts' && (
+            <StatusFilterBar
+              filter={statusFilter}
+              onChange={(next) => {
+                setStatusFilter(next);
+                setExpandedContactId(null);
+                setExpandedPrayerId(null);
+              }}
+              counts={activeCounts}
+            />
+          )}
         </div>
 
         <TabsContent value="contact" className="mt-3">
@@ -566,6 +574,10 @@ export default function AdminMessages() {
               )}
             />
           )}
+        </TabsContent>
+
+        <TabsContent value="broadcasts" className="mt-3">
+          <AdminBroadcastMessages />
         </TabsContent>
       </Tabs>
     </>

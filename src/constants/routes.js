@@ -27,6 +27,7 @@ export const ROUTES = {
   adminMinistries: '/admin/ministries',
   adminMinistryEdit: '/admin/ministries/:ministryId',
   adminMessages: '/admin/messages',
+  notificationReader: '/notifications/:id',
   adminUsers: '/admin/users',
   adminMedia: '/admin/media',
 };
