@@ -5,7 +5,7 @@
  */
 
 export const SITE = {
-  name: 'Ethiopian Emmanuel United Church of Columbus',
+  name: 'Emmanuel United Church of Columbus',
   shortName: 'EEUCC',
   tagline: 'A Christ-centered community in Columbus, Ohio.',
   taglineAm: 'በኮሎምበስ ኦሃዮ የክርስቶስ ማዕከል የሆነ ማህበረሰብ።',
